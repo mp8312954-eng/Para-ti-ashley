@@ -1,0 +1,601 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d25">
+<title>00:00 · Mi Ashley ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+ margin:0;
+ background:#080d25;
+ color:#fff;
+ font-family:Quicksand,sans-serif;
+ text-align:center;
+ overflow-x:hidden;
+}
+
+#sky{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:0;
+ pointer-events:none;
+}
+
+section{
+ position:relative;
+ z-index:1;
+ min-height:100vh;
+ padding:55px 20px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+}
+
+.hidden{display:none!important}
+
+h1,h2{
+ font-family:'Playfair Display',serif;
+}
+
+h1{
+ font-size:clamp(39px,9vw,67px);
+ line-height:1.15;
+ margin:18px 0;
+}
+
+h2{font-size:35px}
+
+p{
+ font-size:16px;
+ line-height:1.9;
+}
+
+.hero{
+ background:radial-gradient(ellipse at center,#37315c55,transparent 65%);
+}
+
+.eyebrow{
+ font-size:11px;
+ letter-spacing:4px;
+ color:#e9c8ff;
+ font-weight:700;
+}
+
+.clock{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(80px,20vw,130px);
+ color:white;
+ text-shadow:0 0 15px white,0 0 40px #bca4ff,0 0 80px #9c77ff;
+ animation:glow 3s infinite alternate;
+}
+
+@keyframes glow{
+ to{filter:brightness(1.4)}
+}
+
+.moon{
+ font-size:65px;
+ filter:drop-shadow(0 0 20px #fff0bd);
+ animation:float 4s infinite ease-in-out;
+}
+
+@keyframes float{
+ 50%{transform:translateY(-13px)}
+}
+
+.subtitle{
+ max-width:520px;
+ color:#ddd7f5;
+}
+
+button{
+ font-family:inherit;
+ cursor:pointer;
+}
+
+.main{
+ border:1px solid #e9d0ff;
+ background:linear-gradient(135deg,#a879ce,#cb79b3);
+ color:white;
+ border-radius:40px;
+ padding:16px 27px;
+ font-size:15px;
+ font-weight:700;
+ box-shadow:0 0 25px #d6a1ff55;
+ transition:.3s;
+}
+
+.main:hover{transform:scale(1.06)}
+
+.card{
+ width:100%;
+ max-width:650px;
+ background:#fff8fc;
+ color:#874665;
+ border-radius:24px;
+ padding:25px;
+ margin:20px auto;
+ box-shadow:0 10px 40px #0004;
+}
+
+.letter{text-align:left}
+.letter p{margin-bottom:20px}
+
+.stars{
+ font-size:27px;
+ letter-spacing:9px;
+ color:#fff;
+ margin:20px;
+}
+
+.wishes{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ width:100%;
+ max-width:550px;
+ margin:20px auto;
+}
+
+.wish{
+ min-height:95px;
+ border-radius:18px;
+ background:#fff6fb;
+ color:#a34e7c;
+ border:1px solid #e9b9d5;
+ font-size:13px;
+ font-weight:700;
+ padding:10px;
+}
+
+.wish span{
+ display:block;
+ font-size:27px;
+ margin-bottom:7px;
+}
+
+.wish.revealed{
+ background:#e9b8d5;
+}
+
+.ring{
+ font-size:95px;
+ animation:pulse 2s infinite;
+ filter:drop-shadow(0 0 20px #ffc9ec);
+}
+
+@keyframes pulse{
+ 50%{transform:scale(1.13)}
+}
+
+.particle{
+ position:fixed;
+ top:-30px;
+ z-index:5;
+ pointer-events:none;
+ animation:fall linear forwards;
+}
+
+@keyframes fall{
+ to{
+  transform:translateY(110vh) rotate(360deg);
+  opacity:0;
+ }
+}
+
+footer{
+ position:relative;
+ z-index:1;
+ padding:25px;
+ color:#d5c4e8;
+ font-size:12px;
+}
+
+@media(max-width:420px){
+ .wishes{grid-template-columns:repeat(2,1fr)}
+ .card{padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="sky"></canvas>
+
+<!-- INICIO -->
+
+<section class="hero">
+
+ <div class="eyebrow">31 DE DICIEMBRE · 2026</div>
+
+ <div class="moon">🌙</div>
+
+ <div class="clock">00:00</div>
+
+ <h1>¡Feliz 2027,<br>mi Ashley!</h1>
+
+ <p class="subtitle">
+ Un nuevo año comienza, y hay una persona
+ a la que quiero agradecer por haber hecho
+ mis días mucho más bonitos.
+ </p>
+
+ <div class="stars">✦ ⋆ ♡ ⋆ ✦</div>
+
+ <p style="font-family:'Playfair Display';font-size:21px">
+ Mi primer deseo del año eres tú...
+ </p>
+
+ <button class="main" onclick="openLetter()">
+ Tengo algo preparado para ti 💌
+ </button>
+
+</section>
+
+<!-- CARTA -->
+
+<section id="letterSection" class="hidden">
+
+ <div class="eyebrow">UNA CARTA PARA TI</div>
+
+ <h2>Gracias por tanto, mi amor</h2>
+
+ <div class="card letter">
+
+ <p>Mi niña hermosa, Ashley. ❤️</p>
+
+ <p>
+ No quería dejar que comenzara un nuevo año sin
+ dedicarte unas palabras y agradecerte por absolutamente
+ todo lo que has hecho por mí. Quizás no encuentre
+ las palabras perfectas para expresar todo lo que siento,
+ pero quiero intentarlo, porque te mereces saber
+ lo importante que eres para mí.
+ </p>
+
+ <p>
+ Primero quiero darte las gracias por llegar a mi vida,
+ por permitirme conocerte, por darme tu amor y por
+ elegirme como tu novio. Gracias por cada día que has
+ compartido conmigo, por cada conversación, cada mensaje,
+ cada llamada, cada palabra bonita y cada pequeño
+ detalle que has tenido conmigo.
+ </p>
+
+ <p>
+ Gracias por tratarme tan bonito, por hacerme sentir
+ querido, por preocuparte por mí, por preguntarme cómo
+ estoy, por escucharme y por darme tu tiempo incluso
+ cuando tienes tus propias cosas que hacer. Gracias
+ por tu paciencia, por comprenderme y por todos esos
+ momentos en los que intentas hacerme sonreír.
+ </p>
+
+ <p>
+ Quiero agradecerte incluso por las cosas más pequeñas.
+ Por esos buenos días que me alegran al despertar,
+ por tus buenas noches, por tus ocurrencias, por tus
+ bromitas, por tus palabras inesperadas, por contarme
+ cómo estuvo tu día y por dejarme formar parte de
+ esos pequeños momentos de tu vida.
+ </p>
+
+ <p>
+ Puede que para ti algunas de esas cosas sean normales,
+ pero para mí significan muchísimo. No quiero que
+ pienses que paso por alto tus detalles, porque de
+ verdad valoro hasta el más pequeño. Cada muestra
+ de cariño tuya tiene un lugar especial en mi corazón.
+ </p>
+
+ <p>
+ Gracias por dejarme conocer esa parte tan bonita
+ de ti, por compartir conmigo tus alegrías, tus
+ pensamientos, tus sueños y también esos días en
+ los que no todo sale como esperabas. No tienes
+ que ser perfecta conmigo, mi amor.
+ </p>
+
+ <p>
+ Gracias por ser mi novia, por darme la oportunidad
+ de amarte y por permitirme demostrarte lo mucho
+ que significas para mí. Quiero seguir aprendiendo
+ a quererte de la manera en que mereces, seguir
+ cuidando lo que estamos construyendo y demostrarte
+ con hechos que mi amor no se queda solamente
+ en palabras bonitas.
+ </p>
+
+ <p>
+ Sé que estamos lejos y que hay momentos en los que
+ seguramente quisiéramos tenernos más cerca. Pero
+ quiero que este nuevo año nos encuentre con más
+ ilusiones, más motivos para sonreír y más sueños
+ que podamos cumplir juntos.
+ </p>
+
+ <p>
+ No sé exactamente qué nos espera durante el 2027,
+ pero sí sé que deseo compartir muchos momentos
+ contigo. Quiero seguir celebrando tus logros,
+ acompañarte cuando necesites apoyo, reír contigo
+ por cualquier tontería y crear recuerdos que
+ algún día podamos mirar y decir: qué bonito
+ fue vivir todo eso.
+ </p>
+
+ <p>
+ Y si algún día las cosas se ponen difíciles,
+ espero que nunca olvidemos que una relación
+ se construye entre dos personas, con amor,
+ comunicación, respeto, paciencia y ganas
+ de seguir eligiéndose.
+ </p>
+
+ <p>
+ Mi amor, gracias por este año, por cada segundo,
+ por cada sonrisa y por cada pedacito de cariño
+ que me has regalado. Gracias por existir y por
+ formar parte de mi historia.
+ </p>
+
+ <p>
+ Ojalá llegue el día en que no tengamos que
+ felicitarnos mediante una pantalla, en que
+ pueda desearte un feliz año mirándote a los ojos
+ y en que podamos comenzar un nuevo año
+ estando cerquita.
+ </p>
+
+ <p>
+ Si pudiera pedir algo para este nuevo año,
+ pediría que la vida nos regale la oportunidad
+ de seguir creciendo juntos y acercarnos cada
+ vez más a nuestros sueños.
+ </p>
+
+ <p>
+ Te amo muchísimo, Ashley. Y quiero que nunca
+ dudes de lo agradecido que estoy por tenerte.
+ </p>
+
+ <p>
+ Con todo mi amor,<br>
+ tu novio. ❤️
+ </p>
+
+ </div>
+
+ <button class="main" onclick="openWishes()">
+ Descubrir nuestros 12 deseos ✨
+ </button>
+
+</section>
+
+<!-- DESEOS -->
+
+<section id="wishesSection" class="hidden">
+
+ <div class="eyebrow">DOCE ESTRELLAS PARA NOSOTROS</div>
+
+ <h2>Mis deseos para el 2027</h2>
+
+ <p>Toca cada estrella para descubrir un deseo.</p>
+
+ <div class="wishes" id="wishes"></div>
+
+ <p id="counter">0 de 12 deseos descubiertos ⭐</p>
+
+ <button class="main hidden" id="finalButton" onclick="openFinal()">
+ Mi última sorpresa para ti 💗
+ </button>
+
+</section>
+
+<!-- FINAL -->
+
+<section id="finalSection" class="hidden">
+
+ <div class="eyebrow">UN DESEO HECHO CON AMOR</div>
+
+ <div class="ring">💍</div>
+
+ <h1>Mi deseo eres tú</h1>
+
+ <div class="card">
+
+ <h2>Para mi Ashley ❤️</h2>
+
+ <p>
+ No necesito que el año sea perfecto.
+ Solo deseo que esté lleno de oportunidades
+ para amarte, conocerte más y construir
+ recuerdos contigo.
+ </p>
+
+ <p>
+ Y aunque hoy nos separen kilómetros,
+ espero que algún día podamos recibir
+ el año nuevo en el mismo lugar,
+ abrazando nuestros sueños y celebrando
+ todo lo que hemos conseguido.
+ </p>
+
+ <p>
+ Quiero seguir eligiéndote, cuidando nuestro amor
+ y construyendo contigo una historia de la que
+ ambos podamos sentirnos orgullosos.
+ </p>
+
+ <h2 style="color:#c16d9c">
+ Feliz 2027, mi niña hermosa. 🎀
+ </h2>
+
+ <p>
+ Gracias por ser tú. Gracias por tanto.
+ Te amo muchísimo.
+ </p>
+
+ </div>
+
+ <div class="stars">🌷 💗 🌷 💗 🌷</div>
+
+ <p style="font-family:'Playfair Display';font-size:24px">
+ Siempre elegiría volver a conocerte.
+ </p>
+
+ <p>Con amor, tu novio. ❤️</p>
+
+</section>
+
+<footer>
+ Hecho especialmente para Ashley · 2027 🎀
+</footer>
+
+<script>
+
+// ESTRELLAS REALISTAS
+
+const canvas=document.getElementById("sky");
+const ctx=canvas.getContext("2d");
+let stars=[];
+
+function resize(){
+ const dpr=window.devicePixelRatio||1;
+ canvas.width=innerWidth*dpr;
+ canvas.height=innerHeight*dpr;
+ canvas.style.width=innerWidth+"px";
+ canvas.style.height=innerHeight+"px";
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+
+ stars=Array.from({length:220},()=>({
+  x:Math.random()*innerWidth,
+  y:Math.random()*innerHeight,
+  r:Math.random()*1.4+.3,
+  a:Math.random()*.7+.2,
+  speed:Math.random()*.015+.004
+ }));
+}
+
+function draw(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+
+ for(const s of stars){
+  s.a+=s.speed;
+  if(s.a>1||s.a<.15)s.speed*=-1;
+
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  ctx.fillStyle=`rgba(255,255,255,${s.a})`;
+  ctx.shadowBlur=8;
+  ctx.shadowColor="#d8caff";
+  ctx.fill();
+ }
+
+ ctx.shadowBlur=0;
+ requestAnimationFrame(draw);
+}
+
+window.addEventListener("resize",resize);
+resize();
+draw();
+
+// NAVEGACIÓN
+
+function reveal(id){
+ const section=document.getElementById(id);
+ section.classList.remove("hidden");
+ section.scrollIntoView({behavior:"smooth"});
+}
+
+function openLetter(){
+ reveal("letterSection");
+ celebration();
+}
+
+function openWishes(){
+ reveal("wishesSection");
+}
+
+function openFinal(){
+ reveal("finalSection");
+ celebration();
+}
+
+// DOCE DESEOS
+
+const wishes=[
+ ["💗","Mucho amor"],
+ ["🌷","Más recuerdos"],
+ ["✨","Cumplir sueños"],
+ ["🫂","Menos distancia"],
+ ["🌙","Noches bonitas"],
+ ["☀️","Días felices"],
+ ["💌","Más cartitas"],
+ ["🧸","Más ternura"],
+ ["🤝","Más confianza"],
+ ["🎀","Más sorpresas"],
+ ["💍","Un futuro juntos"],
+ ["❤️","Seguir eligiéndonos"]
+];
+
+let discovered=0;
+const area=document.getElementById("wishes");
+
+wishes.forEach((wish,i)=>{
+ const b=document.createElement("button");
+ b.className="wish";
+ b.innerHTML=`<span>⭐</span>Deseo ${i+1}`;
+
+ b.onclick=()=>{
+  if(b.dataset.done)return;
+  b.dataset.done="yes";
+  b.classList.add("revealed");
+  b.innerHTML=`<span>${wish[0]}</span>${wish[1]}`;
+  discovered++;
+
+  document.getElementById("counter").textContent=
+   `${discovered} de 12 deseos descubiertos ⭐`;
+
+  if(discovered===12){
+   document.getElementById("finalButton").classList.remove("hidden");
+   celebration();
+  }
+ };
+
+ area.appendChild(b);
+});
+
+// CELEBRACIÓN
+
+function celebration(){
+ const icons=["✨","💗","⭐","🌸","💕","🎀"];
+
+ for(let i=0;i<35;i++){
+  const p=document.createElement("div");
+  p.className="particle";
+  p.textContent=icons[Math.floor(Math.random()*icons.length)];
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDuration=(3+Math.random()*4)+"s";
+  p.style.fontSize=(15+Math.random()*18)+"px";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),7500);
+ }
+}
+
+</script>
+
+</body>
+</html>
